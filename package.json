@@ -7,11 +7,11 @@
   "author": "PaulSpaceLab (https://github.com/PaulSpaceLab)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PaulSpaceLab/dsh-balance-mini.git"
+    "url": "git+https://github.com/PaulSpaceLab/dsh-balance-chip.git"
   },
-  "homepage": "https://github.com/PaulSpaceLab/dsh-balance-mini#readme",
+  "homepage": "https://github.com/PaulSpaceLab/dsh-balance-chip#readme",
   "bugs": {
-    "url": "https://github.com/PaulSpaceLab/dsh-balance-mini/issues"
+    "url": "https://github.com/PaulSpaceLab/dsh-balance-chip/issues"
   },
   "main": "lib/index.js",
   "exports": {
