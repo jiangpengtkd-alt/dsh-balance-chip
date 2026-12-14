@@ -84,8 +84,8 @@ dsh plugin --profile desktop add ~/Downloads/dsh-balance-chip-<版本>.tgz
 
 ```bash
 cd <插件目录>
-node tools/selftest.mjs         # 109 项  host 端到端（余额、计费、回环校验、换轮基准）
-node tools/render-test.mjs .    # 146 项  渲染（金额精度、标签配对、胶囊可见性、时段段、面板结构）
+node tools/selftest.mjs         # 112 项  host 端到端（余额、计费、回环校验、换轮基准）
+node tools/render-test.mjs .    # 152 项  渲染（金额精度、标签配对、胶囊可见性、时段段、面板结构）
 node tools/heartbeat-test.mjs . #  6 项  心跳独立于组件、节奏参数
 node tools/refresh-test.mjs .   # 13 项  「立即刷新」的排队与补发
 node tools/gen-preview.mjs      # 30 项  预览页自检

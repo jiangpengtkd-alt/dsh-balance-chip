@@ -111,8 +111,8 @@ sha256sum dsh-balance-chip-<版本>.tgz
 > 解压会话日志，该 API 自 Node 22.15.0 起提供。（DSH 桌面版内置的是 Node 24，满足。）
 
 ```bash
-  node tools/selftest.mjs         # 109 项  host 端到端（余额、计费、回环校验、换轮基准）
-  node tools/render-test.mjs .    # 146 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
+  node tools/selftest.mjs         # 112 项  host 端到端（余额、计费、回环校验、换轮基准）
+  node tools/render-test.mjs .    # 152 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
   node tools/heartbeat-test.mjs . #  6 项  心跳独立于组件、节奏参数
   node tools/refresh-test.mjs .   # 13 项  「立即刷新」的排队与补发
   node tools/gen-preview.mjs      # 30 项  预览页自检
@@ -444,7 +444,7 @@ node tools/selftest.mjs
 ```
 
 **不需要启动 DSH。** 它加载真实的 `lib/index.js`、用桩 ctx 调 `apply()`、从注册的
-  路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（109 项）。
+  路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（112 项）。
 
 覆盖关键路径：新会话（`turnBoundary.openTurnStartSeq` 为 `null`，**这里曾导致
 `cost` 整块消失**）→ 本轮建立 → 同轮累加 → 新轮重置 → 无 sessionId →
