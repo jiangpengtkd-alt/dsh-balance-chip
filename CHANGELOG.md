@@ -2,6 +2,19 @@
 
 版本号遵循语义化：修问题记末位，加功能记中位。
 
+## 0.18.1
+
+英文界面措辞、截图与文档收尾：
+
+- 英文措辞对齐官方术语：`Topped-up balance`；面板头 `Total balance`（胶囊仍 `Balance`）；
+  `Cache-hit tokens`；`Refresh balance and cost`；节假日缺数据提示改为
+  `No holiday data for this year · estimates may be too high`
+- 新增英文完整截图 `docs/screenshot-en.png`；README.md / README.en.md 同时展示中英文界面，
+  并说明金额币种按账号钱包切换（不按界面语言换算）
+- 中文 QUICKSTART 的「单价是动态的」补 USD 价表说明
+- 英文文档 README.en / QUICKSTART.en / INSTALL.en 同步术语
+- 重新打包发布产物
+
 ## 0.18.0
 
 美元账号支持（按官方美元价表，不做汇率换算）+ 英文单价术语 + 英文安装文档。
