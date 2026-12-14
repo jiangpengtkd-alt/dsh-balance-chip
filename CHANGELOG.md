@@ -2,6 +2,15 @@
 
 版本号遵循语义化：修问题记末位，加功能记中位。
 
+## 0.17.0
+
+插件管理页里的标题与描述也支持中英双语：
+
+- 新增 `locale/en.json`、`locale/zh.json`：`meta.title` / `meta.description`
+- `package.json` 的 `exports` 加 `./locale/*.json`，`files` 逐项加 `locale/en.json`、`locale/zh.json`
+- 界面语言跟随 DSH 设置 → 通用 → 语言（首次按浏览器语言自动识别），插件不另做切换按钮
+- 重新打包发布产物
+
 ## 0.16.1
 
 清理公开仓库里的本机路径字样：
