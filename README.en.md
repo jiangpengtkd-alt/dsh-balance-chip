@@ -34,6 +34,12 @@ the chip opens this panel:
 
 ![Panel: total balance and breakdown, today's spend, per-turn average, cache hit rate, live unit price, current pricing period](docs/screenshot-panel.png)
 
+The two screenshots above show the Chinese UI. The English UI (switch under
+DSH **Settings → General → Language**; amounts follow the account wallet's
+currency — CNY account shown) looks like this:
+
+![English UI: chip and panel (CNY account)](docs/screenshot-en.png)
+
 ## The three numbers on the chip
 
 Left to right: balance, current session total, and current turn cost. They
