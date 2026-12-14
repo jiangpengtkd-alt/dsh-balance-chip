@@ -81,7 +81,6 @@ if (!CHECK_ONLY) {
     join(nodeDir, "..", "lib", "node_modules", "npm", "bin", "npm-cli.js"),
     // 再往上一层（某些发行版把 npm 放在 <prefix>/lib 而 node 在 <prefix>/bin）
     join(nodeDir, "..", "..", "lib", "node_modules", "npm", "bin", "npm-cli.js"),
-    // 本机实测的 Windows 路径
   ].filter(Boolean);
 
   let packed = false;
