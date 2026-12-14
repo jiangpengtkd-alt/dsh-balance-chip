@@ -177,7 +177,7 @@
       <div class="bm-rule"></div>
       <div class="bm-foot">
         <button type="button" style="font:inherit;color:inherit;background:0 0;border:none;padding:0;cursor:pointer">↻ 立即刷新</button>
-        <span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span></span>
+        <span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span>（UTC+8）</span>
       </div>
     </div>
   </div>
@@ -223,6 +223,7 @@
   <b>关键：位置必须稳定。</b>下面是同一个会话从「刚打开」到「本轮跑起来」的连续状态 ——
   三段<b>始终存在</b>，只是无值时显示 <code>—</code>。数字不会因某段出现/消失而左右横移。
 </p>
+
 <div class="frame">
   <div class="dock" style="flex-direction:column;gap:2px;align-items:center">
     <div class="cap-note">刚打开 DSH（本轮还没开始）</div>
@@ -239,6 +240,22 @@
   用 <code>—</code> 而不是 <code>¥0</code>：<code>¥0</code> 会被读成"本轮没花钱"，
   而实际可能是"还算不出来"。<code>—</code> 表达"暂无数据"更准确。
 </p>
+
+<h2>④c 英文界面示例（Off-peak / Peak / Holiday）</h2>
+<p class="note">
+  英文下单段标签更长、时段词长短不一：时段段加 <code>tier-wide</code> 固定最小宽度（中文两字等宽，不加）。<br>
+  文案来自 <code>lib/client.js</code> 的 <code>STRINGS_EN</code>；数字缩位用 K / M / B。
+</p>
+<div class="frame">
+  <div class="dock" style="flex-direction:column;gap:2px;align-items:center">
+    <div class="cap-note">English — Off-peak</div>
+    <button class="dsh-balance-mini-chip ready lv-green" type="button"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">Balance</span><span>¥566.47</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">Session total</span><span>¥13.265</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">Turn cost</span><span>¥0.095</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle tier-wide">Off-peak</span></button>
+    <div class="cap-note">English — Peak</div>
+    <button class="dsh-balance-mini-chip ready lv-green" type="button"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">Balance</span><span>¥566.47</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">Session total</span><span>¥13.265</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">Turn cost</span><span>¥0.095</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-peak"></span><span class="dsh-balance-mini-tier peak tier-wide">Peak</span></button>
+    <div class="cap-note">English — Holiday</div>
+    <button class="dsh-balance-mini-chip ready lv-green" type="button"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">Balance</span><span>¥566.47</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">Session total</span><span>¥13.265</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">Turn cost</span><span>¥0.095</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle tier-wide">Holiday</span></button>
+  </div>
+</div>
 
 <h2>⑤ 字号跟随设置：与原厂胶囊同步变化</h2>
 <p class="note">下面依次把 <code>--dsh-content-font-size-secondary</code> 设为 13 / 14 / 15px。两者都用同一个 calc 表达式且<b>不带兜底值</b>，因此始终同步。</p>

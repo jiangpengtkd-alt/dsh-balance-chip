@@ -63,9 +63,14 @@ the holiday and billed you at weekday rates.
   today's session logs, not just the current session
 - **Zero dependencies**: plain JavaScript, no native modules, no
   install/postinstall scripts; read-only on disk at runtime
-- **Offline by default**: balance comes from the local account service. Only
-  when that is unavailable does it fall back to `api.deepseek.com` — see the
-  security boundary in the [Chinese README](./README.md)
+  - **Offline by default**: balance comes from the local account service. Only
+    when that is unavailable does it fall back to `api.deepseek.com` — see the
+    security boundary in the [Chinese README](./README.md)
+  - **Bilingual**: UI copy and the plugin-manager title/description follow the
+    DSH language setting (Settings → General → Language); the first run uses
+    the browser language
+  - **UTC+8 pricing period**: peak/off-peak follows Beijing time and the panel
+    footer marks `(UTC+8)`
 
 `desktop` is a profile name; substitute your own. Full installation and
 troubleshooting instructions are in [INSTALL.md](./INSTALL.md) (Chinese).
@@ -100,7 +105,7 @@ Each release includes `SHA256SUMS.txt` so you can verify downloads yourself.
 
 ## Maintenance
 
-Actively maintained by the primary author: 225+ offline tests, CI on every
+Actively maintained by the primary author: 288 offline tests, CI on every
 push, mutation-testing assertions, and two rounds of external independent
 audits with all 16 findings published in the repository. Holiday pricing
 tables cover 2026 and 2027. See [CHANGELOG.md](./CHANGELOG.md) for the full

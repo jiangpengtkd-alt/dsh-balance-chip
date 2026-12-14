@@ -96,9 +96,9 @@ const chip = (level, inner, attrs = "") =>
  * 时段结论（④）：空闲 / 高峰 / 假日。对应组件的 tierText + 状态点。
  * 点与字同色（绿=空闲、橙=高峰），形状沿用同一个 `.dsh-balance-mini-minidot` 基类。
  */
-const TIER = (text, kind) =>
+const TIER = (text, kind, extra = "") =>
   `<span class="dsh-balance-mini-minidot dot-tier-${kind}"></span>` +
-  `<span class="dsh-balance-mini-tier ${kind}">${text}</span>`;
+  `<span class="dsh-balance-mini-tier ${kind}${extra ? " " + extra : ""}">${text}</span>`;
 /**
  * 完整胶囊，顺序与组件一致：总余额 · 会话累计 · 本轮消耗 · 时段。
  * 前三个数字按「变化速度」由慢到快排列 —— 余额 60 秒刷新，会话每步递增，
@@ -250,7 +250,7 @@ ${chipCss.split("}").filter((r) => r.trim()).map((r) => "  " + r.trim() + "}").j
       <div class="bm-rule"></div>
       <div class="bm-foot">
         <button type="button" style="font:inherit;color:inherit;background:0 0;border:none;padding:0;cursor:pointer">↻ 立即刷新</button>
-        <span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span></span>
+        <span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span>（UTC+8）</span>
       </div>
     </div>
   </div>
@@ -296,6 +296,7 @@ ${chipCss.split("}").filter((r) => r.trim()).map((r) => "  " + r.trim() + "}").j
   <b>关键：位置必须稳定。</b>下面是同一个会话从「刚打开」到「本轮跑起来」的连续状态 ——
   三段<b>始终存在</b>，只是无值时显示 <code>—</code>。数字不会因某段出现/消失而左右横移。
 </p>
+
 <div class="frame">
   <div class="dock" style="flex-direction:column;gap:2px;align-items:center">
     <div class="cap-note">刚打开 DSH（本轮还没开始）</div>
@@ -312,6 +313,22 @@ ${chipCss.split("}").filter((r) => r.trim()).map((r) => "  " + r.trim() + "}").j
   用 <code>—</code> 而不是 <code>¥0</code>：<code>¥0</code> 会被读成"本轮没花钱"，
   而实际可能是"还算不出来"。<code>—</code> 表达"暂无数据"更准确。
 </p>
+
+<h2>④c 英文界面示例（Off-peak / Peak / Holiday）</h2>
+<p class="note">
+  英文下单段标签更长、时段词长短不一：时段段加 <code>tier-wide</code> 固定最小宽度（中文两字等宽，不加）。<br>
+  文案来自 <code>lib/client.js</code> 的 <code>STRINGS_EN</code>；数字缩位用 K / M / B。
+</p>
+<div class="frame">
+  <div class="dock" style="flex-direction:column;gap:2px;align-items:center">
+    <div class="cap-note">English — Off-peak</div>
+    ${chip("green", cell("Balance", "¥566.47") + SEP + cell("Session total", "¥13.265", "dot-sess") + SEP + cell("Turn cost", "¥0.095", "dot-turn") + SEP + TIER("Off-peak", "idle", "tier-wide"))}
+    <div class="cap-note">English — Peak</div>
+    ${chip("green", cell("Balance", "¥566.47") + SEP + cell("Session total", "¥13.265", "dot-sess") + SEP + cell("Turn cost", "¥0.095", "dot-turn") + SEP + TIER("Peak", "peak", "tier-wide"))}
+    <div class="cap-note">English — Holiday</div>
+    ${chip("green", cell("Balance", "¥566.47") + SEP + cell("Session total", "¥13.265", "dot-sess") + SEP + cell("Turn cost", "¥0.095", "dot-turn") + SEP + TIER("Holiday", "idle", "tier-wide"))}
+  </div>
+</div>
 
 <h2>⑤ 字号跟随设置：与原厂胶囊同步变化</h2>
 <p class="note">下面依次把 <code>--dsh-content-font-size-secondary</code> 设为 13 / 14 / 15px。两者都用同一个 calc 表达式且<b>不带兜底值</b>，因此始终同步。</p>
@@ -368,7 +385,9 @@ const checks = [
   ["浮层不含「节假日数据」行（数据齐全时不显示）", !/<dt>节假日数据<\/dt>/.test(html)],
   ["浮层不含「数据来源」行（已移除）", !/<dt>数据来源<\/dt>/.test(html)],
   ["时段行不在正文（已移到底部与刷新同一排）", !/<dt>当前时段<\/dt>/.test(html)],
-  ["底排含「当前时段：空闲」（值加粗、带状态色）", /class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲<\/span>/.test(html)],
+  ["底排含「当前时段：空闲（UTC+8）」（值加粗、带状态色）", /class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲<\/span>（UTC\+8）/.test(html)],
+  ["预览含英文示例（Off-peak / Peak / Holiday）", html.includes(">Off-peak</span>") && html.includes(">Peak</span>") && html.includes(">Holiday</span>")],
+  ["英文示例时段带 tier-wide（固定最小宽度）", /dsh-balance-mini-tier idle tier-wide/.test(html)],
   ["底排含「↻ 立即刷新」且与时段同一排", /class="bm-foot"[\s\S]*?↻ 立即刷新[\s\S]*?bm-foot-time/.test(html)],
   ["时段结论加粗、空闲绿、高峰橙", /bm-slot\{font-weight:600\}/.test(chipCss)
     && /bm-slot-idle\{color:var\(--dsw-alias-state-success-primary\)\}/.test(chipCss)
