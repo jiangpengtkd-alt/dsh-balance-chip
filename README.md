@@ -55,6 +55,7 @@
 - **默认不联网**：余额走本机账号服务。只有它读不到时才回退到 `api.deepseek.com`，详见下面的「安全边界」
 - **中英双语**：界面文案与插件管理页标题/描述跟随 DSH「设置 → 通用 → 语言」切换；首次按浏览器语言自动识别
 - **时段按 UTC+8**：峰谷价以北京时间为准，浮层底排标注「（UTC+8）」
+- **支持人民币 / 美元账号**：按账号钱包的 `currency` 自动选官方价表与货币符号（不自己换算汇率）
 
 `desktop` 是 profile 名，换成你自己的。完整安装说明和排查清单见 [INSTALL.md](./INSTALL.md)。
 
@@ -106,8 +107,8 @@ sha256sum dsh-balance-chip-<版本>.tgz
 > 解压会话日志，该 API 自 Node 22.15.0 起提供。（DSH 桌面版内置的是 Node 24，满足。）
 
 ```bash
-  node tools/selftest.mjs         # 99 项  host 端到端（余额、计费、回环校验、换轮基准）
-  node tools/render-test.mjs .    # 140 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
+  node tools/selftest.mjs         # 109 项  host 端到端（余额、计费、回环校验、换轮基准）
+  node tools/render-test.mjs .    # 146 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
   node tools/heartbeat-test.mjs . #  6 项  心跳独立于组件、节奏参数
   node tools/refresh-test.mjs .   # 13 项  「立即刷新」的排队与补发
   node tools/gen-preview.mjs      # 30 项  预览页自检
@@ -439,7 +440,7 @@ node tools/selftest.mjs
 ```
 
 **不需要启动 DSH。** 它加载真实的 `lib/index.js`、用桩 ctx 调 `apply()`、从注册的
-  路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（99 项）。
+  路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（109 项）。
 
 覆盖关键路径：新会话（`turnBoundary.openTurnStartSeq` 为 `null`，**这里曾导致
 `cost` 整块消失**）→ 本轮建立 → 同轮累加 → 新轮重置 → 无 sessionId →
