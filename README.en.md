@@ -114,7 +114,7 @@ Each release includes `SHA256SUMS.txt` so you can verify downloads yourself.
 
 ## Maintenance
 
-Actively maintained by the primary author: 304 offline tests, CI on every
+Actively maintained by the primary author: 313 offline tests, CI on every
 push, mutation-testing assertions, and two rounds of external independent
 audits with all 16 findings published in the repository. Holiday pricing
 tables cover 2026 and 2027. See [CHANGELOG.md](./CHANGELOG.md) for the full

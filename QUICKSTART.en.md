@@ -84,8 +84,8 @@ Note that this **backs up and resets** the profile's `cordis.patch.yml`; afterwa
 
 ```bash
 cd <plugin directory>
-node tools/selftest.mjs         # 109 items  host end-to-end (balance, pricing, loopback check, turn baseline)
-node tools/render-test.mjs .    # 146 items  rendering (money precision, label pairing, chip visibility, tier segment, panel)
+node tools/selftest.mjs         # 112 items  host end-to-end (balance, pricing, loopback check, turn baseline)
+node tools/render-test.mjs .    # 152 items  rendering (money precision, label pairing, chip visibility, tier segment, panel)
 node tools/heartbeat-test.mjs . #   6 items  heartbeat independent of component, pacing
 node tools/refresh-test.mjs .   #  13 items  "Refresh now" queueing and re-issue
 node tools/gen-preview.mjs      #  30 items  preview page self-check

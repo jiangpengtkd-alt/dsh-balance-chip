@@ -56,13 +56,18 @@ const stateOf = (_s, key) => {
 };
 
 let registered = null;
+/** 账号服务的延迟闸门：测试「等待余额期间新一步完成」的竞态（PR #6 回归）。 */
+let accountGate = null;
 const ctx = {
   sessions: { get: (id) => (id === SESSION_ID ? session : undefined) },
   sessionProjections: { stateOf },
   webServer: { register: (route) => { registered = route; return () => {}; } },
   effect: (fn) => { fn(); },
   deepseekAccount: {
-    getBalance: async () => ({ status: "ready", value: [BALANCE], bonusWallets }),
+    getBalance: async () => {
+      if (accountGate) await accountGate;
+      return { status: "ready", value: [BALANCE], bonusWallets };
+    },
   },
   logger: { warn: () => {} },
 };
@@ -564,6 +569,31 @@ console.log("\n  ── 场景 13：USD 账号 ──");
   const back = await fetchCost({ sessionId: SESSION_ID });
   ck(back?.currency === "CNY", "切回 CNY 后响应 currency = CNY");
   ck(near(back?.cost?.total, price(totals, back?.cost?.peak)), "切回 CNY 后按人民币价表计算");
+}
+
+// ══ 场景 14：等待余额期间新一步完成（PR #6 Codex 评审回归）══
+// 0.18.0 曾把读余额的 await 放在读取本轮基准之前：等待期间完成的 token 会被并进
+// 新基准，从此永远不计入本轮消耗（显示 0）。这里让账号服务挂起，在挂起期间进入
+// 新一轮并产生 1M output tokens，断言本轮消耗把这段增量算进去。
+console.log("\n  ── 场景 14：等待余额期间的 token 不能被基准吞掉 ──");
+{
+  openTurnStartSeq = 9100;
+  await fetchCost({ sessionId: SESSION_ID }); // 对齐/建立本轮基准（turn 9100）
+  const baseTotals = totals;
+  let release;
+  accountGate = new Promise((r) => { release = r; });
+  const pending = fetchCost({ sessionId: SESSION_ID });
+  await new Promise((r) => setTimeout(r, 10)); // 让 handler 走到 await 余额
+  // 等待期间：进入新一轮并跑完一步（1M output tokens）
+  openTurnStartSeq = 9101;
+  totals = { ...baseTotals, outputTokens: baseTotals.outputTokens + 1e6 };
+  release();
+  const v = await pending;
+  accountGate = null;
+  const want = (1e6 * (v?.cost?.peak ? 8 : 4)) / 1e6;
+  ck(v?.cost != null, "等待期间有新用量时 cost 仍返回");
+  ck(near(v?.cost?.turn, want), "等待余额期间完成的 token 计入本轮消耗（不被基准吞掉）", `turn=${v?.cost?.turn} want=${want}`);
+  ck(v?.cost?.turn !== 0, "本轮消耗不为 0（旧实现会显示 0）");
 }
 
 console.log("  " + "-".repeat(52));

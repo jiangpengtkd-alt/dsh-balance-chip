@@ -773,6 +773,35 @@ ck(/corner-shape:round/.test(dotRule + miniRule2), "与官方一致带上 corner
   ck(!!S.zh["row.unitPriceUsd"] && !!S.en["row.unitPriceUsd"], "单价标签有 USD 版本（中英各一条）");
 }
 
+// ── locale 是可选依赖（PR #2 Codex 评审回归）──
+{
+  ck(Array.isArray(ex.inject) && ex.inject.includes("slots") && ex.inject.includes("connection"),
+    "必需注入仍是 slots + connection", JSON.stringify(ex.inject));
+  ck(!ex.inject.includes("locale"), "locale 不在必需注入列表（旧宿主无 locale 也能激活）");
+  let Comp2 = null;
+  const injectCalls = [];
+  const fakeCtx = {
+    effect: () => {},
+    inject: (deps, fn) => {
+      injectCalls.push(deps);
+      fn({
+        connection: { rpc: { call: async () => ({}) } },
+        slots: { inject: (n, f2) => f2(), register: (a, b) => { Comp2 = b; return () => {}; } },
+      });
+    },
+  };
+  let threw = null;
+  // 此时 render-test 的 document 桩只有 addEventListener（没有 querySelector）；
+  // ensureCss 见到 document 存在就会去查样式节点，所以这里先临时移除桩再调 apply。
+  const savedDoc = globalThis.document;
+  delete globalThis.document;
+  try { ex.apply(fakeCtx, {}); } catch (e) { threw = e; } finally { globalThis.document = savedDoc; }
+  ck(threw === null, "没有 locale 服务时 apply 不抛错", threw ? String(threw) : "");
+  ck(Comp2 !== null, "没有 locale 服务时仍注册胶囊组件");
+  ck(injectCalls.some((d) => Array.isArray(d) && d.includes("locale") && d.length === 1), "locale 通过独立的可选 inject 注册");
+  ck(injectCalls.some((d) => Array.isArray(d) && d.includes("slots") && d.includes("connection")), "主 inject 仍含 slots + connection");
+}
+
 console.log("  " + "-".repeat(52));
 console.log(`  ${pass}/${total} 通过`);
 process.exit(pass === total ? 0 : 1);
