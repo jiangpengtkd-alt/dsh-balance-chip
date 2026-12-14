@@ -469,7 +469,7 @@ console.log("\n  ── 场景 11：本日消耗的取数路径 ──");
   // 回归：本日消耗必须按**事件时间**逐条计价。
   // 曾经的实现是「汇总全天 token → × priceRateNow()」：数字会在 09:00/12:00/
   // 14:00/18:00 四个边界上，在没有任何新用量的情况下翻倍或腰斩。
-  ck(/rateAt\(event\.time\)/.test(src), "本日消耗按事件时间逐条计价");
+  ck(/rateAt\(event\.time, currency\)/.test(src), "本日消耗按事件时间逐条计价");
   ck(!/priceBuckets\(totals, priceRateNow\(\)\)/.test(src), "没有回退成「全天 token × 当前单价」");
   // 回归：会话日志文件名带格式版本，不能写死 v4 —— 否则 DSH 升格式后本日消耗会无声变空。
   ck(/const sessionLogFile = /.test(src), "存在 sessionLogFile（按版本探测日志文件）");
@@ -484,11 +484,11 @@ console.log("\n  ── 场景 11：本日消耗的取数路径 ──");
   // 强判据：scanTodayUsage 的**调用**只能有两处 —— 冷启动一次、后台补扫一次。
   // 谁再把扫描塞回请求路径，这条立刻变红。
   {
-    const calls = (src.match(/scanTodayUsage\(\)/g) ?? []).length;
+    const calls = (src.match(/scanTodayUsage\(/g) ?? []).length;
     ck(calls === 2, "scanTodayUsage 只有两处调用（冷启动 + 后台补扫）", `实际 ${calls} 处`);
   }
   // 缓存过期时必须走「排队 + 返回旧值」，而不是就地扫一遍
-  ck(/now - dayCache\.at >= DAY_SCAN_TTL_MS\)\s*\{\s*scheduleDayRefresh\(\);/.test(src),
+  ck(/now - dayCache\.at >= DAY_SCAN_TTL_MS\)\s*\{\s*scheduleDayRefresh\(cur\);/.test(src),
     "缓存过期时只排队补扫，不就地扫描");
 }
 
@@ -527,6 +527,43 @@ console.log("\n  ── 场景 12：时段边界（固定时间戳）──");
   const sum = (r) => (b.uncachedInputTokens * r.miss + b.cacheReadTokens * r.hit + b.outputTokens * r.out) / 1e6;
   ck(near(sum(mod.rateAt(bj(2026, 10, 28, 10, 0))), sum(mod.rateAt(bj(2026, 10, 28, 12, 30))) * 2),
     "高峰价 = 空闲价 × 2");
+  // USD 价表：官方英文价目页的 deepseek-flash 数字（不是人民币 × 汇率）
+  const usdIdle = mod.rateAt(bj(2026, 10, 28, 12, 30), "USD");
+  const usdPeak = mod.rateAt(bj(2026, 10, 28, 10, 0), "USD");
+  ck(usdIdle.hit === 0.003 && usdIdle.miss === 0.15 && usdIdle.out === 0.6, "USD 空闲单价正确", JSON.stringify(usdIdle));
+  ck(usdPeak.hit === 0.006 && usdPeak.miss === 0.3 && usdPeak.out === 1.2, "USD 高峰单价正确", JSON.stringify(usdPeak));
+  ck(mod.rateAt(bj(2026, 10, 28, 12, 30), "usd").hit === 0.003, "USD 币种大小写不敏感");
+  ck(mod.rateAt(bj(2026, 10, 28, 12, 30), "EUR").hit === 0.02, "未知币种回退 CNY");
+}
+
+// ══ 场景 13：USD 账号按官方美元价表计价 ══
+// 官方英文价目页是独立一张表（deepseek-flash：空闲 0.003 / 0.15 / 0.6，高峰翻倍），
+// 不是人民币价按实时汇率换算。这里验证响应带 USD、金额用美元表、切回 CNY 也正确。
+console.log("\n  ── 场景 13：USD 账号 ──");
+{
+  const usdPrice = (b, peak = false) =>
+    (b.uncachedInputTokens * (peak ? 0.3 : 0.15)
+      + b.cacheReadTokens * (peak ? 0.006 : 0.003)
+      + b.cacheWriteTokens * (peak ? 0.3 : 0.15)
+      + b.outputTokens * (peak ? 1.2 : 0.6)) / 1e6;
+  const saved = { currency: BALANCE.currency, balance: BALANCE.balance };
+  BALANCE.currency = "USD";
+  BALANCE.balance = "80.00";
+  try {
+    const v = await fetchCost({ sessionId: SESSION_ID });
+    ck(v?.currency === "USD", "响应 currency = USD", String(v?.currency));
+    ck(near(v?.cost?.total, usdPrice(totals, v?.cost?.peak)), "会话累计按美元价表计算", `$${v?.cost?.total?.toFixed(4)}`);
+    const want = v?.cost?.peak ? { hit: 0.006, miss: 0.3, out: 1.2 } : { hit: 0.003, miss: 0.15, out: 0.6 };
+    ck(v?.cost?.rate && v.cost.rate.hit === want.hit && v.cost.rate.miss === want.miss && v.cost.rate.out === want.out,
+      "cost.rate 返回美元单价", JSON.stringify(v?.cost?.rate));
+    ck(!near(v?.cost?.total, price(totals, v?.cost?.peak)), "美元金额与人民币价表结果不同（未混用）");
+  } finally {
+    BALANCE.currency = saved.currency;
+    BALANCE.balance = saved.balance;
+  }
+  const back = await fetchCost({ sessionId: SESSION_ID });
+  ck(back?.currency === "CNY", "切回 CNY 后响应 currency = CNY");
+  ck(near(back?.cost?.total, price(totals, back?.cost?.peak)), "切回 CNY 后按人民币价表计算");
 }
 
 console.log("  " + "-".repeat(52));
