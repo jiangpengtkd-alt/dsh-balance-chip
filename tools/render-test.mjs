@@ -79,7 +79,7 @@ const ck = (ok, label, extra = "") => { total += 1; if (ok) pass += 1; console.l
  * 数据要到那一次才出现在界面上。只渲染一次的话 `snapshot` 仍是初始值，
  * 会误判成"没数据"—— 这正是本测试第一版犯的错。
  */
-const renderWith = (snapshot) => {
+const renderWith = (snapshot, extraProps = {}) => {
   beat.snapshot = snapshot;
   hooks = []; // 全新实例，模拟首次挂载
   cursor = 0;
@@ -87,7 +87,7 @@ const renderWith = (snapshot) => {
   const created = [];
   const origCreate = reactStub.createElement;
   reactStub.createElement = (t, p, ...k) => { const el = { t, p, k: k.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false) }; created.push(el); return el; };
-  const props = { sessionId: "s1", refreshMs: 60000, requestBalance: () => {} };
+  const props = { sessionId: "s1", refreshMs: 60000, requestBalance: () => {}, ...extraProps };
   try {
     // 第 1 次：触发 effect（订阅心跳、立即拉取）
     rt.begin();
@@ -401,11 +401,39 @@ const captureFoot = (snapshot) => {
   ck(!!foot, "底排元素 bm-foot 存在");
   ck(footText.includes("↻ 立即刷新"), "底排含「↻ 立即刷新」", footText);
   ck(footText.includes("当前时段") && footText.includes("空闲"), "底排显示「当前时段：空闲」", footText);
-  ck(!footText.includes("（"), "时段结论不再带括号判断依据", footText);
+  ck(!/工作日|9-12|14-18/.test(footText), "时段结论不带判断依据（只留结论 + 时区）", footText);
+  ck(footText.includes("（UTC+8）"), "底排时段带时区提示（UTC+8）", footText);
   const peakText = (peak.find((n) => n.cls === "bm-foot") ?? { kids: [] }).kids.join("");
   ck(peakText.includes("高峰"), "高峰时底排显示「高峰」", peakText);
   const slot = idle.find((n) => n.cls === "bm-foot-time");
   ck(!!slot && slot.kids.includes("空闲"), "「当前时段：」后接状态值（未被截断）", slot ? slot.kids.join("|") : "");
+}
+
+// ── 中英双语：locale 字典 + t 座位 ──
+{
+  const S = ex.__strings;
+  ck(!!S && !!S.zh && !!S.en, "组件导出中英文字典（__strings）");
+  const zhKeys = Object.keys(S.zh).sort().join(",");
+  const enKeys = Object.keys(S.en).sort().join(",");
+  ck(zhKeys === enKeys, "zh / en 字典键集一致（locale 服务要求两套都完整）", `${Object.keys(S.zh).length} 个键`);
+
+  const tEn = (key, params) => {
+    let s = S.en[key];
+    if (s === undefined) s = key;
+    if (params) s = s.replace(/\{(\w+)\}/g, (m, name) => (Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : m));
+    return s;
+  };
+  const en = renderWith(AMOUNTS, { t: tEn, getLocale: () => "en" });
+  ck(en.error === null, "英文渲染不抛错");
+  ck(en.text.includes("Balance") && en.text.includes("Session total") && en.text.includes("Turn cost"), "英文胶囊显示英文标签", en.text);
+  ck(en.text.includes("Off-peak"), "英文时段显示 Off-peak", en.text);
+  ck(!/[\u4e00-\u9fff]/.test(en.text), "英文胶囊不含中文文案", en.text);
+
+  const tierOf = (r) => (r.btn ? r.btn.k.find((x) => x && x.p && typeof x.p.className === "string" && x.p.className.includes("dsh-balance-mini-tier")) : null);
+  const enTier = tierOf(en);
+  const zhTier = tierOf(renderWith(AMOUNTS));
+  ck(!!enTier && /\btier-wide\b/.test(enTier.p.className), "英文时段加 tier-wide（固定最小宽度防横移）", enTier ? enTier.p.className : "(缺)");
+  ck(!!zhTier && !/\btier-wide\b/.test(zhTier.p.className), "中文时段不加 tier-wide（宽度保持原样）", zhTier ? zhTier.p.className : "(缺)");
 }
 
 // ── 「总余额」与「充值余额」是两个数，必须分开取（用户要求胶囊显示总余额）──
