@@ -44,7 +44,7 @@ All three slots are always present; when a value cannot be computed it shows
 
 | Number | What it is | Where it comes from |
 |---|---|---|
-| **Total balance** | Available account total = paid balance + granted balance | Snapshot value; also the panel title, with the breakdown below it |
+| **Total balance** | Available account total = topped-up balance + granted balance | Snapshot value; also the panel title, with the breakdown below it |
 | **Session total** | Cost of this session from creation to now | Official `tokenUsage.totals` |
 | **Current turn** | **What your current message costs**, from send to now | `current totals − totals at turn start`, updated live, stops when the reply finishes |
 

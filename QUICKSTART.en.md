@@ -7,11 +7,11 @@ Chip (live):    ◉ Balance ¥548.68   ● Session total ¥19.33   ● Turn cost
 
 Panel (details): [wallet icon] Total balance ¥554.13         Today's spend ¥1.842
                   ─────────────────────────────────────────────
-                  Paid balance                            ¥554.13
+                  Topped-up balance                       ¥554.13
                   Granted balance (spent first)            ¥12.34
                   Average per turn                 ¥0.158 · 84 turns
                   Session tokens                            433M
-                  Cache hits                          431M (99.4%)
+                  Cache-hit tokens                    431M (99.4%)
                   Today's tokens                           12.9M
                   Unit price (¥ per 1M tokens)  hit 0.02 · miss 1 · output 4
                   ─────────────────────────────────────────────
@@ -104,7 +104,7 @@ when a value cannot be computed it shows `—` (never disappears, or the numbers
 
 | Number | Meaning | Refresh |
 |---|---|---|
-| **Total balance** | available account total = **paid balance + granted balance** (snapshot). Open the panel for the breakdown | 15s |
+| **Total balance** | available account total = **topped-up balance + granted balance** (snapshot). Open the panel for the breakdown | 15s |
 | **Session total** | cost of this session from creation to now | 15s |
 | **Turn cost** | **what this message has cost** — from send to now | **2s** |
 
@@ -128,12 +128,12 @@ It decides whether the unit price is 1× or 2×, so it is always shown on the ch
 | Position | Meaning |
 |---|---|
 | **Title "Total balance"** | available account total = paid + granted. Same number as on the chip |
-| **First row "Paid balance"** | topped-up balance (excluding granted) |
+| **First row "Topped-up balance"** | topped-up balance (excluding granted) |
 | **Header "Today's spend"** | **all sessions today combined** (from Beijing-time midnight) |
 | **Second row "Granted balance (spent first)"** | the account's **second wallet**: the granted part that expires. **Official rule: when both exist, granted is deducted first** — hence "spent first". Shows `—` when there is no grant |
 | **Average per turn** | session total ÷ official turn count — average cost per message |
 | **Session tokens** | total tokens of this session from creation to now |
-| **Cache hits** | the **cache-read** part of the total above; the parentheses show the share |
+| **Cache-hit tokens** | the **cache-read** part of the total above; the parentheses show the share |
 | **Today's tokens** | same interval as "Today's spend" |
 | **Unit price** | the current period's rate (peak/off-peak, dynamic) |
 | **Footer "Current period"** | right-aligned on the same row as "↻ Refresh now": `Off-peak` (green) or `Peak` (orange), conclusion only |
@@ -182,7 +182,7 @@ The State Council usually publishes next year's schedule around November each ye
 otherwise every statutory holiday of the next year is billed as a "weekday peak" (about 2× the off-peak rate).
 
 **There is a UI hint for this**: when the year is missing, the panel adds a row
-"Holiday data · year not covered · holiday costs may be higher" — shown only when data is missing, hidden when complete.
+"Holiday data" row with "No holiday data for this year · estimates may be too high" — shown only when data is missing, hidden when complete.
 More reliably, update once each November. The file header has the generation command.
 
 ---

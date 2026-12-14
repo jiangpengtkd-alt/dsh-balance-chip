@@ -193,7 +193,7 @@ Checklist:
    **turn cost** is what your current message has cost so far.
    **All three slots are always present**: when the turn value cannot be computed yet it shows `—` (never disappears)
 4. **Dot colors** — balance ≥100 green · 20–99 yellow · 1–19 red · other gray
-5. **Click** — opens the details panel (total balance / paid balance / granted balance / average per turn /
+5. **Click** — opens the details panel (total balance / topped-up balance / granted balance / average per turn /
    session tokens and cache share / today's tokens / unit price; bottom row: "↻ Refresh now" + "Current period: off-peak/peak")
 6. **Close** — click outside or press Esc
 
