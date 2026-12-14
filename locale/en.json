@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH balance and cost monitor",
+    "description": "Shows the DeepSeek balance, session total, and current-turn cost below the composer, and marks the current pricing period (UTC+8). Bilingual Chinese/English; follows the DSH language setting."
+  }
+}
