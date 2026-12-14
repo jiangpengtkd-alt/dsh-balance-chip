@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.md)
+[![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.en.md)
 
 [中文说明](./README.md)
 
@@ -71,9 +71,12 @@ the holiday and billed you at weekday rates.
     the browser language
   - **UTC+8 pricing period**: peak/off-peak follows Beijing time and the panel
     footer marks `(UTC+8)`
+  - **CNY / USD accounts**: the official price table and currency symbol follow
+    the wallet's `currency` (no exchange-rate conversion)
 
 `desktop` is a profile name; substitute your own. Full installation and
-troubleshooting instructions are in [INSTALL.md](./INSTALL.md) (Chinese).
+troubleshooting instructions are in [INSTALL.en.md](./INSTALL.en.md) (Chinese: [INSTALL.md](./INSTALL.md));
+the number-by-number tour is in [QUICKSTART.en.md](./QUICKSTART.en.md).
 
 This plugin is not published on npm; installation is via the release tgz and
 requires no account.
@@ -105,7 +108,7 @@ Each release includes `SHA256SUMS.txt` so you can verify downloads yourself.
 
 ## Maintenance
 
-Actively maintained by the primary author: 288 offline tests, CI on every
+Actively maintained by the primary author: 304 offline tests, CI on every
 push, mutation-testing assertions, and two rounds of external independent
 audits with all 16 findings published in the repository. Holiday pricing
 tables cover 2026 and 2027. See [CHANGELOG.md](./CHANGELOG.md) for the full

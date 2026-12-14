@@ -751,6 +751,28 @@ ck(wDot === 5 && wMini === 5, "三个块尺寸一致（都是 5px）", `状态�
 ck(!/border-radius:50%/.test(dotRule + miniRule2), "两处都不再是圆形");
 ck(/corner-shape:round/.test(dotRule + miniRule2), "与官方一致带上 corner-shape:round");
 
+// ── USD 账号：符号与标签跟着 currency ──
+{
+  const USD = {
+    configured: true, currency: "USD", total: 80,
+    cost: {
+      total: 3.2, turn: 0.03, last: 0.01, turnKnown: true, peak: false, holiday: false, holidayDataKnown: true,
+      turns: 10, avgPerTurn: 0.32, cacheShare: 0.9, rate: { hit: 0.003, miss: 0.15, out: 0.6 },
+      totalTokens: { cacheReadTokens: 1e6, uncachedInputTokens: 1e3, outputTokens: 1e3, cacheWriteTokens: 0 },
+    },
+  };
+  const usd = renderWith(USD);
+  ck(usd.error === null, "USD 渲染不抛错");
+  ck(usd.text.includes("$80.00") && !usd.text.includes("¥"), "USD 余额显示 $ 而非 ¥", usd.text);
+  const cny = renderWith({ ...USD, currency: "CNY" });
+  ck(cny.text.includes("¥80.00"), "CNY 余额仍显示 ¥", cny.text);
+  const unknown = renderWith({ ...USD, currency: "EUR" });
+  ck(unknown.text.includes("¥80.00"), "未知币种回退 ¥（CNY）", unknown.text.slice(0, 80));
+  const S = ex.__strings;
+  ck(S.en["price.hit"].includes("cache hit") && S.en["price.miss"].includes("cache miss"), "英文单价术语为 cache hit / cache miss");
+  ck(!!S.zh["row.unitPriceUsd"] && !!S.en["row.unitPriceUsd"], "单价标签有 USD 版本（中英各一条）");
+}
+
 console.log("  " + "-".repeat(52));
 console.log(`  ${pass}/${total} 通过`);
 process.exit(pass === total ? 0 : 1);
