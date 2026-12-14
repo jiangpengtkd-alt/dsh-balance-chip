@@ -53,6 +53,8 @@
 - **浮层里还有别的**：本日消耗、每轮平均、缓存命中率、当前单价。其中本日消耗是扫当天**全部**会话日志算的，不是只看当前会话
 - **零依赖**：纯 JavaScript，没有原生模块，也没有 install / postinstall 脚本；运行时对磁盘只读
 - **默认不联网**：余额走本机账号服务。只有它读不到时才回退到 `api.deepseek.com`，详见下面的「安全边界」
+- **中英双语**：界面文案与插件管理页标题/描述跟随 DSH「设置 → 通用 → 语言」切换；首次按浏览器语言自动识别
+- **时段按 UTC+8**：峰谷价以北京时间为准，浮层底排标注「（UTC+8）」
 
 `desktop` 是 profile 名，换成你自己的。完整安装说明和排查清单见 [INSTALL.md](./INSTALL.md)。
 
@@ -104,11 +106,11 @@ sha256sum dsh-balance-chip-<版本>.tgz
 > 解压会话日志，该 API 自 Node 22.15.0 起提供。（DSH 桌面版内置的是 Node 24，满足。）
 
 ```bash
-node tools/selftest.mjs         # 68 项  host 端到端（余额、计费、回环校验、换轮基准）
-node tools/render-test.mjs .    # 110 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
-node tools/heartbeat-test.mjs . #  6 项  心跳独立于组件、节奏参数
-node tools/refresh-test.mjs .   # 13 项  「立即刷新」的排队与补发
-node tools/gen-preview.mjs      # 28 项  预览页自检
+  node tools/selftest.mjs         # 99 项  host 端到端（余额、计费、回环校验、换轮基准）
+  node tools/render-test.mjs .    # 140 项  渲染（金额精度、标签配对、胶囊可见性、面板结构）
+  node tools/heartbeat-test.mjs . #  6 项  心跳独立于组件、节奏参数
+  node tools/refresh-test.mjs .   # 13 项  「立即刷新」的排队与补发
+  node tools/gen-preview.mjs      # 30 项  预览页自检
 ```
 
 退出码 0 即全部通过。CI 在 Node 22 / 24 上跑（[.github/workflows/tests.yml](./.github/workflows/tests.yml)）。
@@ -437,7 +439,7 @@ node tools/selftest.mjs
 ```
 
 **不需要启动 DSH。** 它加载真实的 `lib/index.js`、用桩 ctx 调 `apply()`、从注册的
-路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（22 项）。
+  路由里取出 handler 直接喂 HTTP 形状的假请求，然后断言响应内容（99 项）。
 
 覆盖关键路径：新会话（`turnBoundary.openTurnStartSeq` 为 `null`，**这里曾导致
 `cost` 整块消失**）→ 本轮建立 → 同轮累加 → 新轮重置 → 无 sessionId →
