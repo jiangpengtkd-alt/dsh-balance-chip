@@ -83,7 +83,7 @@ dsh plugin --profile desktop add ~/Downloads/dsh-balance-chip-<版本>.tgz
 
 装完**重启 DSH**。不需要联网。
 
-### ⚠️ 从仓库的 `releases/` 直接安装会踩的坑
+### 从仓库 releases 目录安装时的注意事项
 
 如果你是按 `dsh plugin add ./releases/dsh-balance-chip-<版本>.tgz` 装的，
 profile 里记的是**那个路径**。而 `releases/` 里**只保留当前版本**（打包脚本会清掉旧产物），
@@ -103,7 +103,7 @@ cp releases/dsh-balance-chip-<版本>.tgz ~/.dsh/plugins/
 dsh plugin --profile desktop add ~/.dsh/plugins/dsh-balance-chip-<版本>.tgz
 ```
 
-**已经踩了的话，两步恢复**：
+**恢复步骤**
 
 ```bash
 dsh plugin --profile desktop remove dsh-balance-chip   # 摘掉悬空依赖
