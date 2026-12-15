@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>dsh-balance-chip — 样式预览</title>
+<style>
+  /* ══════════════════════════════════════════════════════════════════
+     本文件的 CSS 由 tools/gen-preview.mjs 从 lib/client.js 的 CSS 数组
+     自动求值生成 —— 请勿手改，改了下次生成会被覆盖。
+     手抄 CSS 会与实现脱节（本项目曾因此让预览的分隔点间距、gap、
+     hover 态全部与实机不符）。
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* ── 实机 design token（深色主题实测值） ── */
+  :root {
+    --dsh-content-font-size-secondary: 13px;
+    --dsh-content-font-delta-secondary: 0px;
+    --dsw-alias-label-primary: #e6e6e6;
+    --dsw-alias-label-secondary: #8a8f98;
+    --dsw-alias-label-tertiary: #6b7078;
+    --dsw-alias-label-quaternary: rgba(128,128,128,.7);
+    --dsw-alias-separator-primary: rgba(128,128,128,.5);
+    /* 头部与正文之间的分割线。官方 .Xt1eiG_titleRule 用的是 border-l2，
+       深色主题真实值 #ffffff1f（12% 白），取自官方主题包而非估的。 */
+    --dsw-alias-border-l2: #ffffff1f;
+    /* 状态点与小方点用到的语义色（值取自官方主题包，非手调）：
+       success = static-green-500 = #22c55e
+       warn    = static-amber-500 = #f59e0b
+       deepseek-400（品牌蓝）      = #7aaaff
+       缺了这些变量，var() 会解析失败 → 圆点变透明（预览里曾因此看不到绿点和蓝点） */
+    --dsw-alias-state-success-primary: #22c55e;
+    --dsw-alias-state-warn-primary: #f59e0b;
+    --dsw-alias-state-error-primary: #e5534b;
+    --dsw-static-deepseek-400: #7aaaff;
+    --dsw-alias-interactive-bg-hover: rgba(128,128,128,.14);
+    --dsw-specific-menu: #1b1e26;
+    --dsw-radius-lg: 10px;
+    --dsw-menu-backdrop-filter: none;
+    --dsw-elevation-prominent: 0 6px 24px rgba(0,0,0,.45);
+  }
+  body {
+    margin: 0; padding: 22px 26px 34px; background: #14161b;
+    color: var(--dsw-alias-label-secondary);
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; color: var(--dsw-alias-label-primary); }
+  .sub { color: var(--dsw-alias-label-tertiary); font-size: 12px; margin: 0 0 22px; line-height: 1.7; }
+  h2 { font-size: 13px; font-weight: 600; margin: 24px 0 8px; color: var(--dsw-alias-label-primary); }
+  .note { color: var(--dsw-alias-label-tertiary); font-size: 12px; margin: 8px 0 0; line-height: 1.7; }
+  .cap-note { color: var(--dsw-alias-label-tertiary); font-size: 11px; margin-top: 6px; }
+  code { color: #a8b1c0; font-size: 12px; }
+  .frame { background: #191c22; border: 1px solid rgba(128,128,128,.16); border-radius: 8px; padding: 2px 12px 6px; }
+
+  /* ── 原厂「输入框下方那一排」容器 ── */
+  .dock {
+    box-sizing: border-box; min-width: 0; max-width: 100%;
+    display: flex; justify-content: center; align-items: center; gap: 12px;
+    font-size: calc(var(--dsh-content-font-size-secondary, 13px) - 1px);
+    line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px));
+    padding: 6px 0;
+  }
+  /* 上下文圆圈示意（原厂 ContextMeter） */
+  .ctx { display: inline-flex; align-items: center; gap: 6px; color: var(--dsw-alias-label-tertiary); }
+  .ctx .ring { width: 14px; height: 14px; border-radius: 50%; flex: none;
+    background: conic-gradient(#4c8dff 0 68%, rgba(128,128,128,.28) 68% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 0 4.5px, #000 4.5px 100%);
+            mask: radial-gradient(circle, transparent 0 4.5px, #000 4.5px 100%); }
+
+  /* ══ 原厂 StatsPills 真实 CSS（供并排对照） ══ */
+  .np_root{box-sizing:border-box;min-width:0;max-width:100%;font-size:calc(var(--dsh-content-font-size-secondary,13px) - 1px);line-height:calc(20px + var(--dsh-content-font-delta-secondary,0px));justify-content:center;gap:12px;display:flex}
+  .np_anchor{min-width:0;display:inline-flex}
+  .np_pill{box-sizing:border-box;corner-shape:round;max-width:100%;color:var(--dsw-alias-label-tertiary);font:inherit;font-variant-numeric:tabular-nums;line-height:inherit;white-space:nowrap;background:0 0;border:none;border-radius:999px;align-items:center;gap:6px;padding:1px 8px;display:inline-flex}
+  .np_pill svg{flex:none;width:14px;height:14px}
+  button.np_pill{cursor:pointer}
+  button.np_pill:hover,button.np_pill[aria-expanded=true]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}
+  .np_label{text-overflow:ellipsis;min-width:0;overflow:hidden}
+  .np_sep{color:var(--dsw-alias-separator-primary);margin:0 6px}
+
+  /* ══ 本插件真实 CSS —— 从 lib/client.js 求值得到 ══ */
+  .dsh-balance-mini-chip{display:none;order:1;box-sizing:border-box;align-items:center;gap:0;padding:1px 8px;border-radius:999px;border:none;background:0 0;color:var(--dsw-alias-label-tertiary);font-family:inherit;font-size:calc(var(--dsh-content-font-size-secondary,13px) - 1px);font-weight:inherit;line-height:calc(20px + var(--dsh-content-font-delta-secondary,0px));font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;user-select:none}
+  .dsh-balance-mini-chip.ready{display:inline-flex}
+  .dsh-balance-mini-chip:hover,.dsh-balance-mini-chip[aria-expanded=true]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}
+  .dsh-balance-mini-chip>span{display:block;font:inherit;line-height:inherit}
+  .dsh-balance-mini-dot{corner-shape:round;width:5px;height:5px;border-radius:2px;flex:none;background:var(--dsw-alias-label-quaternary);align-self:center;margin-right:5px}
+  .dsh-balance-mini-chip.lv-green .dsh-balance-mini-dot{background:var(--dsw-alias-state-success-primary)}
+  .dsh-balance-mini-chip.lv-yellow .dsh-balance-mini-dot{background:var(--dsw-alias-state-warn-primary)}
+  .dsh-balance-mini-chip.lv-red .dsh-balance-mini-dot{background:var(--dsw-alias-state-error-primary)}
+  .dsh-balance-mini-chip.lv-gray .dsh-balance-mini-dot{background:var(--dsw-alias-label-quaternary)}
+  .dsh-balance-mini-minidot{corner-shape:round;width:5px;height:5px;border-radius:2px;flex:none;background:var(--dsw-alias-label-quaternary);align-self:center;margin-right:4px}
+  .dsh-balance-mini-chip .dsh-balance-mini-minidot.dot-sess{background:var(--dsw-static-deepseek-400)}
+  .dsh-balance-mini-chip .dsh-balance-mini-minidot.dot-turn{background:#a78bfa}
+  .dsh-balance-mini-chip .dsh-balance-mini-minidot.dot-tier-idle{background:var(--dsw-alias-state-success-primary)}
+  .dsh-balance-mini-chip .dsh-balance-mini-minidot.dot-tier-peak{background:var(--dsw-alias-state-warn-primary)}
+  .dsh-balance-mini-chip .dsh-balance-mini-gap{flex:none;width:6px}
+  .dsh-balance-mini-chip .dsh-balance-mini-cap{color:var(--dsw-alias-label-tertiary);margin-right:4px}
+  .dsh-balance-mini-chip .dsh-balance-mini-cap+span{transition:color .15s;font-variant-numeric:tabular-nums}
+  .dsh-balance-mini-chip .dsh-balance-mini-tier{font:inherit;line-height:inherit;white-space:nowrap}
+  .dsh-balance-mini-chip .dsh-balance-mini-tier.idle{color:var(--dsw-alias-state-success-primary)}
+  .dsh-balance-mini-chip .dsh-balance-mini-tier.peak{color:var(--dsw-alias-state-warn-primary)}
+  .dsh-balance-mini-chip .dsh-balance-mini-tier.tier-wide{display:inline-block;min-width:4.6em}
+  .dsh-balance-mini-panel{z-index:1100;box-sizing:border-box;padding:16px;border-radius:var(--dsw-radius-lg,10px);background:var(--dsw-specific-menu,#1b1e26);backdrop-filter:var(--dsw-menu-backdrop-filter,none);box-shadow:var(--dsw-elevation-prominent,0 6px 24px rgba(0,0,0,.35));color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;width:max-content;min-width:min(300px,calc(100vw - 24px));max-width:min(440px,calc(100vw - 24px));cursor:default}
+  .dsh-balance-mini-panel .bm-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;color:var(--dsw-alias-label-primary);font-weight:500}
+  .dsh-balance-mini-panel .bm-head-main{display:inline-flex;align-items:center;gap:6px;flex:none}
+  .dsh-balance-mini-panel .bm-head-value{font-variant-numeric:tabular-nums}
+  .dsh-balance-mini-panel .bm-head-day{margin-left:auto;display:inline-flex;align-items:baseline;gap:6px;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}
+  .dsh-balance-mini-panel .bm-head-rule{height:0;border-top:.5px solid var(--dsw-alias-border-l2);margin:0 0 10px}
+  .dsh-balance-mini-panel .bm-details{display:grid;grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:6px 16px;margin:0;color:var(--dsw-alias-label-tertiary);font-weight:400}
+  .dsh-balance-mini-panel .bm-details dt{margin:0}
+  .dsh-balance-mini-panel .bm-details dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+  .dsh-balance-mini-panel .bm-slot{font-weight:600}
+  .dsh-balance-mini-panel .bm-slot-idle{color:var(--dsw-alias-state-success-primary)}
+  .dsh-balance-mini-panel .bm-slot-peak{color:var(--dsw-alias-state-warn-primary)}
+  .dsh-balance-mini-panel .bm-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .dsh-balance-mini-panel .bm-foot-time{font:inherit;font-weight:400;color:var(--dsw-alias-label-secondary)}
+  .dsh-balance-mini-panel .bm-rule{height:1px;background:var(--dsw-alias-separator-primary);margin:8px 0}
+  .dsh-balance-mini-panel .bm-refresh{font:inherit;color:var(--dsw-alias-label-secondary);background:0 0;border:0;padding:0;cursor:pointer;transition:color .12s}
+  .dsh-balance-mini-panel .bm-refresh:hover:not(:disabled){color:var(--dsw-alias-label-primary)}
+  .dsh-balance-mini-panel .bm-refresh.busy,.dsh-balance-mini-panel .bm-refresh:disabled{color:var(--dsw-alias-label-tertiary);cursor:default}
+</style>
+<style>body{padding:20px;margin:0;width:560px;background:#161719}section{padding:18px;background:#222326;border-radius:14px;margin-bottom:12px;text-align:center} .dsh-balance-mini-panel{position:static!important;margin:14px auto 0;text-align:left}h4{margin:0 0 14px;font:14px sans-serif;color:#babdc4}</style></head><body><section><h4>EN · USD  /  Demo</h4><button class="dsh-balance-mini-chip ready lv-yellow"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">Balance</span><span >$80.00</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">Session total</span><span >$0.465</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">Turn cost</span><span >$0.06</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle tier-wide">Off-peak</span></button><div class="dsh-balance-mini-panel"><div class="bm-head"><span class="bm-head-main"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="2" stroke="currentColor"></rect><circle cx="11" cy="8" r="1.2" stroke="currentColor" fill="none"></circle></svg>Total balance</span><span class="bm-head-value">$80.00</span><span class="bm-head-day"><span >Today&#x27;s spend</span><span >$0.465</span></span></div><div class="bm-head-rule"></div><dl class="bm-details"><dt >Topped-up balance</dt><dd >$75.00</dd><dt >Granted balance (spent first)</dt><dd >$5.00</dd><dt >Average per turn</dt><dd >$0.093 · 5 turns</dd><dt >Session tokens</dt><dd >6.5M</dd><dt >Cache-hit tokens</dt><dd >5.0M (76.9%)</dd><dt >Today&#x27;s tokens</dt><dd >6.5M</dd><dt >Unit price ($ per 1M tokens)</dt><dd >cache hit 0.003 · cache miss 0.15 · output 0.6</dd></dl><div class="bm-rule"></div><div class="bm-foot"><button class="bm-refresh">↻ Refresh now</button><span class="bm-foot-time">Current period: <span class="bm-slot bm-slot-idle">Off-peak</span> (UTC+8)</span></div></div></section><section><h4>ZH · USD  /  Demo</h4><button class="dsh-balance-mini-chip ready lv-yellow"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">总余额</span><span >$80.00</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">会话累计</span><span >$0.465</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">本轮消耗</span><span >$0.06</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle">空闲</span></button><div class="dsh-balance-mini-panel"><div class="bm-head"><span class="bm-head-main"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="2" stroke="currentColor"></rect><circle cx="11" cy="8" r="1.2" stroke="currentColor" fill="none"></circle></svg>总余额</span><span class="bm-head-value">$80.00</span><span class="bm-head-day"><span >本日消耗</span><span >$0.465</span></span></div><div class="bm-head-rule"></div><dl class="bm-details"><dt >充值余额</dt><dd >$75.00</dd><dt >赠金余额（优先消耗）</dt><dd >$5.00</dd><dt >每轮平均消耗</dt><dd >$0.093 · 5 轮</dd><dt >会话累计 token</dt><dd >650.0万</dd><dt >会话命中缓存</dt><dd >500.0万（76.9%）</dd><dt >本日 token</dt><dd >650.0万</dd><dt >单价（美元/百万 token）</dt><dd >命中 0.003 · 未命中 0.15 · 输出 0.6</dd></dl><div class="bm-rule"></div><div class="bm-foot"><button class="bm-refresh">↻ 立即刷新</button><span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span>（UTC+8）</span></div></div></section><section><h4>EN · CNY  /  Demo</h4><button class="dsh-balance-mini-chip ready lv-yellow"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">Balance</span><span >¥80.00</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">Session total</span><span >¥3.1</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">Turn cost</span><span >¥0.4</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle tier-wide">Off-peak</span></button><div class="dsh-balance-mini-panel"><div class="bm-head"><span class="bm-head-main"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="2" stroke="currentColor"></rect><circle cx="11" cy="8" r="1.2" stroke="currentColor" fill="none"></circle></svg>Total balance</span><span class="bm-head-value">¥80.00</span><span class="bm-head-day"><span >Today&#x27;s spend</span><span >¥3.1</span></span></div><div class="bm-head-rule"></div><dl class="bm-details"><dt >Topped-up balance</dt><dd >¥75.00</dd><dt >Granted balance (spent first)</dt><dd >¥5.00</dd><dt >Average per turn</dt><dd >¥0.62 · 5 turns</dd><dt >Session tokens</dt><dd >6.5M</dd><dt >Cache-hit tokens</dt><dd >5.0M (76.9%)</dd><dt >Today&#x27;s tokens</dt><dd >6.5M</dd><dt >Unit price (¥ per 1M tokens)</dt><dd >cache hit 0.02 · cache miss 1 · output 4</dd></dl><div class="bm-rule"></div><div class="bm-foot"><button class="bm-refresh">↻ Refresh now</button><span class="bm-foot-time">Current period: <span class="bm-slot bm-slot-idle">Off-peak</span> (UTC+8)</span></div></div></section><section><h4>ZH · CNY  /  Demo</h4><button class="dsh-balance-mini-chip ready lv-yellow"><span class="dsh-balance-mini-dot"></span><span class="dsh-balance-mini-cap">总余额</span><span >¥80.00</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-sess"></span><span class="dsh-balance-mini-cap">会话累计</span><span >¥3.1</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-turn"></span><span class="dsh-balance-mini-cap">本轮消耗</span><span >¥0.4</span><span class="dsh-balance-mini-gap"></span><span class="dsh-balance-mini-minidot dot-tier-idle"></span><span class="dsh-balance-mini-tier idle">空闲</span></button><div class="dsh-balance-mini-panel"><div class="bm-head"><span class="bm-head-main"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3.5" width="13" height="9" rx="2" stroke="currentColor"></rect><circle cx="11" cy="8" r="1.2" stroke="currentColor" fill="none"></circle></svg>总余额</span><span class="bm-head-value">¥80.00</span><span class="bm-head-day"><span >本日消耗</span><span >¥3.1</span></span></div><div class="bm-head-rule"></div><dl class="bm-details"><dt >充值余额</dt><dd >¥75.00</dd><dt >赠金余额（优先消耗）</dt><dd >¥5.00</dd><dt >每轮平均消耗</dt><dd >¥0.62 · 5 轮</dd><dt >会话累计 token</dt><dd >650.0万</dd><dt >会话命中缓存</dt><dd >500.0万（76.9%）</dd><dt >本日 token</dt><dd >650.0万</dd><dt >单价（元/百万 token）</dt><dd >命中 0.02 · 未命中 1 · 输出 4</dd></dl><div class="bm-rule"></div><div class="bm-foot"><button class="bm-refresh">↻ 立即刷新</button><span class="bm-foot-time">当前时段：<span class="bm-slot bm-slot-idle">空闲</span>（UTC+8）</span></div></div></section></body></html>

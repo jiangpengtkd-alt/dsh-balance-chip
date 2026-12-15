@@ -161,7 +161,7 @@ instead — 0.003 / 0.15 / 0.6 off-peak, doubled at peak — selected by the wal
 Peak = **Beijing time Monday–Friday (excluding statutory holidays) 9:00–12:00 and 14:00–18:00**.
 
 > ⚠️ The unit-price row shows **the current period's rate, not the historical average**.
-> If a session spans different periods, the session total is approximated with the current rate.
+> Session and turn estimates use event times (UTC+8) and check all four token counts against the host. While history is unavailable or counts differ, the panel flags a current-rate estimate. The official bill takes precedence. Language does not change wallet currency.
 
 "Current period" only shows the **conclusion** word, without the reasoning (the rules are in the README):
 

@@ -474,7 +474,7 @@ console.log("\n  ── 场景 11：本日消耗的取数路径 ──");
   // 回归：本日消耗必须按**事件时间**逐条计价。
   // 曾经的实现是「汇总全天 token → × priceRateNow()」：数字会在 09:00/12:00/
   // 14:00/18:00 四个边界上，在没有任何新用量的情况下翻倍或腰斩。
-  ck(/rateAt\(event\.time, currency\)/.test(src), "本日消耗按事件时间逐条计价");
+  ck(src.includes("book.push(samples[i])") && src.includes("ledger(tierAt)"), "本日消耗按事件时间逐条计价");
   ck(!/priceBuckets\(totals, priceRateNow\(\)\)/.test(src), "没有回退成「全天 token × 当前单价」");
   // 回归：会话日志文件名带格式版本，不能写死 v4 —— 否则 DSH 升格式后本日消耗会无声变空。
   ck(/const sessionLogFile = /.test(src), "存在 sessionLogFile（按版本探测日志文件）");
@@ -596,6 +596,53 @@ console.log("\n  ── 场景 14：等待余额期间的 token 不能被基准�
   ck(v?.cost?.turn !== 0, "本轮消耗不为 0（旧实现会显示 0）");
 }
 
+{
+  let emit, resolve, reads = 0;
+  ctx.on = (_,cb) => { emit=cb; };
+  ctx.sessionController = {inspect:()=>{reads++;return new Promise(r=>{resolve=r;});}};
+  mod.apply(ctx);
+  const event = (seq,hour,count,turn=1,step=seq) => ({
+    seq,time:Date.UTC(2026,9,28,hour-8),type:"assistant/message",
+    data:{turn,step,usage:{inputTokens:0,outputTokens:count}}
+  });
+  session.seq=1;
+  totals={uncachedInputTokens:0,outputTokens:1000000,cacheReadTokens:0,cacheWriteTokens:0};
+  const read=()=>fetchCost({sessionId:SESSION_ID});
+  const first=await read();
+  if (!first.cost.estimated) throw Error("missing fallback");
+  session.seq=2;
+  emit(session,event(1,10,1000000));
+  resolve({events:[event(0,8,1000000)]});
+  totals.outputTokens=2000000;
+  const check=async (total,turn)=>{
+    const {cost}=await read();
+    if(cost.estimated || !near(cost.total,total) || !near(cost.turn,turn)) throw Error(JSON.stringify(cost));
+  };
+  await check(12,12);
+  emit(session,event(1,10,1000000));
+  await check(12,12);
+  session.seq++;
+  emit(session,event(2,12,500000,1,1));
+  totals.outputTokens=1500000;
+  await check(6,6);
+  session.seq++;
+  emit(session,{seq:3,type:"llm/retry-started",data:{turn:1,step:1}});
+  session.seq++;
+  emit(session,{seq:4,time:event(4,10).time,type:"assistant/attempt",data:{turn:1,step:1,
+    stream:[{type:"chunk",chunk:{type:"usage",usage:{inputTokens:0,outputTokens:500000}}}]}});
+  totals.outputTokens=2000000;
+  await check(10,10);
+  session.seq++;
+  emit(session,event(5,12,1000000,2));
+  totals.outputTokens=3000000;
+  await check(14,4);
+  BALANCE.currency="USD";
+  await check(2.1,0.6);
+  if(reads!==1) throw Error("repeated bootstrap");
+  totals.cacheReadTokens++;
+  if(!(await read()).cost.estimated) throw Error("projection mismatch");
+  console.log("✓ segmented billing, replay race, corrections, retry, USD and fallback");
+}
 console.log("  " + "-".repeat(52));
 console.log(`  ${pass}/${total} 项通过${pass === total ? "" : "   ← 有失败项"}`);
 process.exit(pass === total ? 0 : 1);
