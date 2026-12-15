@@ -802,6 +802,35 @@ ck(/corner-shape:round/.test(dotRule + miniRule2), "与官方一致带上 corner
   ck(injectCalls.some((d) => Array.isArray(d) && d.includes("slots") && d.includes("connection")), "主 inject 仍含 slots + connection");
 }
 
+{
+  const views=[];
+  for (const currency of ["CNY","USD"]) for (const lang of ["zh","en"]) {
+    const usd=currency==="USD";
+    const rate=usd?{hit:.003,miss:.15,out:.6}:{hit:.02,miss:1,out:4};
+    const tokens={uncachedInputTokens:1000000,outputTokens:500000,cacheReadTokens:5000000,cacheWriteTokens:0};
+    const snapshot={configured:true,currency,total:80,topUp:75,granted:5,
+      cost:{...AMOUNTS.cost,rate,totalTokens:tokens,dayTokens:tokens,cacheShare:5/6.5,
+        total:usd?.465:3.1,day:usd?.465:3.1,turn:usd?.06:.4,turns:5,avgPerTurn:usd?.093:.62}};
+    const props={getLocale:()=>lang,t:(k,p)=>ex.__strings[lang][k]?.replace(/\{(\w+)\}/g,(_,n)=>p?.[n]??"")??k};
+    const chip=renderWith(snapshot,props);
+    rt._boolSetter(true);
+    rt.begin();
+    const tree=Comp({...props,sessionId:"s1",requestBalance:()=>{}});
+    const flatten=n=>typeof n==="object"&&n?[n,...n.k.flatMap(flatten)]:[];
+    const panel=flatten(tree).find(n=>n.p?.role==="dialog");
+    const content=n=>typeof n==="object"&&n?n.k.map(content).join(""):String(n??"");
+    const label=content(panel);
+    if(!chip.text.includes(usd?"$80.00":"¥80.00") ||
+       !label.includes(ex.__strings[lang][usd?"row.unitPriceUsd":"row.unitPrice"]) ||
+       !label.includes(String(rate.hit))) throw Error(lang+currency+label);
+    views.push({lang,currency,chip:chip.btn,panel});
+  }
+  console.log("✓ zh/en × CNY/USD chip and panel");
+  if(process.argv.includes("--wallet-preview")) {
+    const {writeFileSync}=await import("node:fs");
+    writeFileSync("wallet-views.json",JSON.stringify(views,(k,v)=>k==="ref"?undefined:v));
+  }
+}
 console.log("  " + "-".repeat(52));
 console.log(`  ${pass}/${total} 通过`);
 process.exit(pass === total ? 0 : 1);

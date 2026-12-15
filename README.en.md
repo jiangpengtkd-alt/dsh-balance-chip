@@ -42,6 +42,8 @@ currency — CNY account shown) looks like this:
 
 ## The three numbers on the chip
 
+Session and turn estimates use event times (UTC+8) and check all four token counts against the host. While history is unavailable or counts differ, the panel flags a current-rate estimate. The official bill takes precedence. Language does not change wallet currency. [Wallet demos](docs/wallet-preview.html) (download and open locally).
+
 Left to right: balance, current session total, and current turn cost. They
 update at increasing frequency, so the rightmost number moves the most.
 
@@ -52,7 +54,7 @@ All three slots are always present; when a value cannot be computed it shows
 |---|---|---|
 | **Total balance** | Available account total = topped-up balance + granted balance | Snapshot value; also the panel title, with the breakdown below it |
 | **Session total** | Cost of this session from creation to now | Official `tokenUsage.totals` |
-| **Current turn** | **What your current message costs**, from send to now | `current totals − totals at turn start`, updated live, stops when the reply finishes |
+| **Current turn** | **What your current message costs**, from send to now | per-turn events, with a totals-difference fallback, updated live, stops when the reply finishes |
 
 At the far right is the pricing period: off-peak / peak / holiday. It decides
 whether the unit price is 1× or 2×, so seeing "peak" explains why a turn
