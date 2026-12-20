@@ -3,7 +3,7 @@
 [English](./README.en.md)
 
 [![tests](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![No Anthropic](https://img.shields.io/badge/No-Anthropic-C62828)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.md)
 
 给 DeepSeek Harness 装的插件。
@@ -472,9 +472,6 @@ msedge --headless=new --force-device-scale-factor=2 --window-size=780,900 \
 
 ## 许可与致谢
 
-本插件以 **MIT** 发布（见 [LICENSE](./LICENSE)）。
+从 0.20.0 起，本插件的原创部分采用 [Public No-Anthropic License 1.0](LICENSE)（`LicenseRef-PNAL-1.0`）。授权范围与署名见 [NOTICE](NOTICE)。符合条件的用户可依约使用、修改和销售。Anthropic 等被排除方不享有第 3 条授权。请勿向 Claude 等受限工具开放受许可材料，包括仓库访问、索引和自动审查。有限例外见第 4、9 条。
 
-胶囊与浮层的视觉（字号、字重、行高、内边距、分割线、状态色）参考并对齐
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的官方组件。
-该项目同为 **MIT** 许可，版权归 DeepSeek 及其贡献者所有 —— 此处保留该声明，以符合
-MIT 对再分发的要求。若有不周之处，欢迎指出。
+0.19.0 及更早版本保留原 MIT 授权。胶囊与浮层的视觉样式参考了 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的官方组件。上游材料仍按 MIT 许可提供，版权归 DeepSeek 及相应权利人所有。
