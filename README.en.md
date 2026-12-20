@@ -1,7 +1,7 @@
 # DSH Balance & Cost Monitor
 
 [![tests](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![No Anthropic](https://img.shields.io/badge/No-Anthropic-C62828)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.en.md)
 
 [中文说明](./README.md)
@@ -122,6 +122,8 @@ audits with all 16 findings published in the repository. Holiday pricing
 tables cover 2026 and 2027. See [CHANGELOG.md](./CHANGELOG.md) for the full
 release history.
 
-## License
+## License and credits
 
-[MIT](./LICENSE)
+From 0.20.0, original plugin material is available under the [Public No-Anthropic License 1.0](LICENSE) (`LicenseRef-PNAL-1.0`). See [NOTICE](NOTICE) for scope and credits. Eligible users may use, modify and sell the plugin under these terms. Anthropic and other Excluded Parties receive no general grant. Keep covered material out of Claude and other Restricted Tools, including repository access, indexing and automated review. See sections 4 and 9 for narrow exceptions.
+
+Versions through 0.19.0 keep their MIT terms. The visual design follows [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). DeepSeek's upstream material remains under MIT.

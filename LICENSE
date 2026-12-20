@@ -1,21 +1,261 @@
-MIT License
+Public No-Anthropic License 1.0 (PNAL-1.0)
+License text copyright (c) 2026 Paul
+Custom identifier: LicenseRef-PNAL-1.0
 
-Copyright (c) 2026 dsh-balance-chip contributors
+1. What this license covers
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+A "Licensor" is each rights holder offering material under this license, to
+the extent of that holder's rights. The "Work" is the material so identified
+in a project notice, file header or other express designation. In the absence
+of a narrower designation, including this license at a project's root covers
+the original code, tests, configuration and documentation the Licensors
+supply under it. Data, weights, images, audio and other assets require
+express inclusion. Separate licenses and third-party notices control their
+respective materials. Section 9 governs the license text itself.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Protected portions of the Work remain covered when reproduced or adapted,
+including in binaries, patches, screenshots, prompts or datasets. Independent
+material does not become covered merely by combination or by being an output.
+Ideas, facts and methods as such are outside this grant.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Who and what are excluded
+
+The "Anthropic Group" includes Anthropic, PBC, its corporate successors and
+entities controlling, controlled by or under common control with them.
+Control means majority voting power or the power to direct management.
+
+An "Excluded Party" is a group member, a successor operating a transferred or
+spun-off Claude business in that capacity, or anyone acting for, at the
+direction of, or knowingly for the direct benefit of either in that activity.
+Employment alone does not exclude personal use unrelated to those duties or
+interests. "You" means each person or entity relying on this license,
+including an organization acting through its representatives.
+
+A "Restricted Tool" is any Claude model, Claude Code, the Claude API or any
+other AI model, AI service, agent or crawler supplied or operated by the
+Anthropic Group. This includes internal, renamed, transferred and successor
+versions, including deployments of transferred Claude weights, regardless of
+host. Offering a tool as an option does not make an entire platform
+restricted.
+
+3. Rights granted
+
+Each Licensor grants you, unless you are an Excluded Party, a worldwide,
+nonexclusive, royalty-free copyright license for the life of those rights.
+Subject to sections 4 through 8, you may run, study, reproduce, modify,
+combine, display, perform, publish, distribute, sublicense and sell the Work,
+including in commercial or closed-source products. You need not publish your
+changes.
+
+Where the Work includes database contents, each Licensor also permits you
+to extract and reuse those contents on the same terms for the duration of
+its applicable database rights.
+
+Excluded Parties receive no rights under this section, whether acting
+manually, through another person or with any model or tool. Section 4
+separately permits limited reading to comply with restrictions. No express
+patent or trademark license is granted. All ungranted rights are reserved.
+
+4. Keeping the Work out of Restricted Tools
+
+You may choose your tools for independent work. For example, you may use
+Claude to generate independent code or a plug-in and later integrate it
+without exposing the Work. Check your rights to the output. Section 9
+provides a narrow exception for isolated review of license terms.
+
+Subject only to the compliance reading below and the isolated review in
+section 9, do not give a Restricted Tool access to the Work or cause or
+authorize it to process the Work. This includes protected excerpts of any
+size, repository permissions, URL retrieval, indexing, review, translation
+and debugging. It applies to a binary, dump, log, screenshot, index or
+patch to the extent it contains protected material.
+
+You must not use the Work to build, train, fine-tune, distill, benchmark,
+evaluate or improve a Restricted Tool. You must not arrange for another
+person or service to do what this section forbids. Except for the
+compliance reading below and the isolated review in section 9, you must not
+knowingly furnish the Work to an Excluded Party, directly or through an
+intermediary.
+
+For compliance alone, you may provide the minimum access rules and license
+notices needed to identify, understand, check and follow restrictions. Even
+an Excluded Party or a Restricted Tool may read and parse those portions
+solely for that purpose. This covers machine-readable rules and notices,
+whether original or adapted from a template. It never permits repository
+access or reading surrounding code, technical documentation or other
+material. File names do not expand this permission. It permits no training,
+fine-tuning, evaluation, research, product improvement or other reuse.
+Section 9 alone governs review of the license text and translations.
+
+You must not deliberately evade this section by splitting, encoding,
+translating or transforming covered material, by changing accounts, or by
+using an intermediary. This rule concerns protected material even if it must
+be reassembled or decoded. It does not extend to independent implementations
+or descriptions containing no protected part of the Work.
+
+These rules apply even in private or offline use, with training off or zero
+retention. They cover access or processing you enable through an integration,
+organization policy, contractor, background task or automatic fallback.
+Assess each person's and organization's acts and authority separately. Mere
+membership or an unused option without access is insufficient.
+
+Merely publishing in compliance with section 5 on a public repository or
+website does not breach section 4 if an unrelated party or crawler
+independently accesses the Work without your integration, configuration,
+direction or authorization.
+
+5. Copies, distribution and sublicenses
+
+For a distribution of the Work or a substantial part, include this complete
+license and retain applicable copyright, scope and attribution notices. For
+binaries, supply them with the product or in an accessible notices screen.
+Mark changes and briefly describe them. Do not misrepresent authorship.
+
+For a smaller protected excerpt, keep applicable credits and change
+notices, identify PNAL 1.0 and supply the full text or a working link that
+lets recipients read this exact edition. Consider related excerpts
+together, including their significance to the Work. This shorter notice
+never narrows section 4.
+
+Pass these conditions on for all covered material in any distribution or
+sublicense. You may set terms for independent additions. You cannot remove
+these conditions for the Work or sublicense it to an Excluded Party. Each
+eligible recipient receives a direct offer from each Licensor, subject to
+section 7.
+
+When redistributing online, do not deliberately strip a targeted
+machine-readable reservation described in section 6 where you control the
+relevant publication method and can preserve it or provide an equivalent.
+This duty does not require new infrastructure or restrictions on unrelated
+tools.
+
+6. Reserved uses and independent rights
+
+To the extent permitted by law, each Licensor expressly reserves text and
+data mining rights for mining by or for an Excluded Party, with a Restricted
+Tool, or to develop one. This reservation is intended to apply where relevant
+under EU Directive 2019/790, Article 4(3), and corresponding national law.
+
+Licensors and distributors may accompany online publication with targeted
+signals matching that reservation, such as crawler rules or scoped metadata.
+Section 5 governs preservation. A signal does not change this license or
+guarantee that a service will comply.
+
+This license does not narrow permissions independently obtained, including
+for earlier releases or under applicable hosting terms, or expand them to
+other acts. It does not restrict acts lawful without this license or override
+mandatory exceptions. A hosting provider's independent permissions do not by
+themselves confer the same rights on other parties.
+
+Hosting, viewing or forking does not itself grant any additional permission
+under PNAL to send material to a Restricted Tool, to train models or to act
+for an Excluded Party. Each separate authorization applies only to its own
+recipients, material and purposes. Except for such independent rights and
+acts permitted by law, each Licensor reserves all rights for uses outside
+this grant.
+
+7. Termination and correction
+
+For a breach of section 4 or 5, the starting point is the earlier of your
+first actual knowledge of the breach and your first receipt of a valid
+notice of it. A valid notice must come from an affected Licensor or its
+authorized representative, be verifiable and clearly identify the Work and
+the conduct at issue.
+
+Sending alone does not establish receipt. A notice alone does not establish
+a breach. Reliable evidence may include delivery records, logs or tickets.
+A later notice does not restart the period. No monitoring system is
+required. Do not resend protected content to a Restricted Tool as evidence.
+
+At that starting point, stop the violation immediately. Pause any
+noncompliant distribution while correcting it. The prohibited act is never
+licensed. For your first unintentional incident of a kind involving the
+same Work, you keep your rights for otherwise compliant use during
+correction. Complete all applicable steps reasonably within your control
+within 30 calendar days after the starting point. Timely correction
+preserves those rights without interruption.
+
+Section 4 breaches form one kind and section 5 breaches another. A
+continuous series from one cause before the starting point counts once.
+Continuing the prohibited activity after that point or starting it again is
+a repeat. Time spent completing the required corrections is not itself a
+repeat. Changing accounts, routes or providers does not reset the record.
+Each kind involved must qualify separately.
+
+Cut off improper access immediately, fix the cause, restore missing terms,
+notices and required signals for distributed copies, and clear improperly
+shared copies from local storage, caches and sessions you control. If a
+provider or gateway offers a deletion channel, submit a deletion request
+within the same period. Its delay or refusal alone does not defeat a timely
+cure.
+
+Deliberate or repeat breaches terminate your section 3 rights for the
+affected Work immediately. Missing the correction deadline terminates those
+rights at expiry. Only steps strictly needed to correct the breach remain
+permitted, subject to section 4. Reinstatement requires express written
+approval from each affected Licensor or its authorized representative for
+that grant.
+
+A new account, fork, mirror or intermediary cannot restore the same user's
+terminated rights to the same Work. Correction or reinstatement does not
+erase past liability or incident history. Compliant recipients, independent
+rights under section 6 and grants for unrelated works remain unaffected.
+
+8. Severability, warranty and liability
+
+If a provision cannot be enforced, limit it to the extent needed or, if
+necessary, set it aside. The remaining terms continue wherever legally
+possible. This license does not imply endorsement by any Licensor.
+
+The Work is provided as is. To the fullest extent allowed by law, all
+Licensors and contributors disclaim all warranties, including fitness for a
+particular use, merchantability and noninfringement, and accept no liability
+for losses, damages or claims arising from the Work or its use, on any legal
+theory. Mandatory rights and liabilities remain unaffected.
+
+9. Reusing the license text
+
+The license author permits anyone other than an Excluded Party to reproduce
+and distribute this English license text worldwide without charge for
+adoption, discussion or compliance, including commercially. Keep the text's
+copyright line. To adopt PNAL, use the complete unchanged English text and
+name the project's rights holders separately. You may make faithful
+translations and distribute them with the original if marked
+non-authoritative. Do not call altered terms PNAL.
+
+For isolated review only, a user who is not an Excluded Party may submit
+the unmodified English terms or an unmodified reference translation issued
+by the PNAL reference project, in full or as an exact excerpt, to a
+Restricted Tool. The sole purposes are explanation, translation and
+compliance review. The user may add a generic task instruction and receive
+the response. This exception covers only the processing needed to return
+that response.
+
+Do not include project context, code, data, project notices, logs, draft
+changes or repository access in a review request. This exception grants no
+independent rights to an Excluded Party. It permits no retention by the
+service for reuse and no training, fine-tuning, evaluation, product
+improvement or research. Neither section 4 nor this section permits
+submitting a third-party translation to a Restricted Tool.
+
+You may distribute a translation obtained through this review, including
+with a project, after a human has checked it against the English text for
+accuracy. Include the complete unchanged English text, mark the translation
+non-authoritative and do not present it as issued by the PNAL reference
+project. The limits on review inputs do not restrict otherwise lawful
+distribution.
+
+For the English text and translations made under this section, sections 2,
+4, 6, 7 and 8 apply separately, subject to this review exception. For the
+rights the license author grants here, treat the licensed text as the Work,
+the author as Licensor and this permission as the section 3 grant. For
+section 7, a violation of this section outside section 4 counts as a
+section 5 breach. A non-excluded user may still pass on unchanged notices
+strictly needed to comply with existing obligations, subject to section 4.
+For a reference translation, comply also with its own notice. This section
+grants no rights in other project material.
+
+10. Language
+
+The English text is the sole authoritative text, subject to mandatory law.
+Translations are for reference only.
