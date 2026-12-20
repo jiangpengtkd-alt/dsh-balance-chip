@@ -1,9 +1,9 @@
 {
   "name": "dsh-balance-chip",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "DSH web GUI plugin: shows DeepSeek account balance and per-session/turn cost next to the context meter, priced with DeepSeek peak/off-peak rules (weekday hours, weekends and PRC statutory holidays). Host-side reads only; the balance is read from the local DSH account service (falls back to api.deepseek.com when that is unavailable, sending only the locally configured API key).",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "PaulSpaceLab (https://github.com/PaulSpaceLab)",
   "repository": {
     "type": "git",
@@ -26,6 +26,7 @@
     "INSTALL.md",
     "INSTALL.en.md",
     "LICENSE",
+    "NOTICE",
     "QUICKSTART.md",
     "QUICKSTART.en.md",
     "README.md",

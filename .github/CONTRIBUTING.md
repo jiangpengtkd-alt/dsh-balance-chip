@@ -4,6 +4,8 @@
 
 ## 提 PR
 
+请确认你有权按 [PNAL 1.0](../LICENSE) 提供原创贡献，列明第三方材料及其许可。请勿让 Claude 等受限工具读取或处理 [NOTICE](../NOTICE) 列明的受许可材料，包括通过索引、自动路由或审查机器人。你保留自己贡献的版权。
+
 - 从 `main` 开分支。`main` 有保护：必须走 PR，且 `test (22)` / `test (24)` 要过
 - **`package.json` 不许出现 `scripts` 字段。** 安装包里的 `package.json` 不受 `files`
   白名单控制，一旦有 `install` / `postinstall`，装插件的人机器上就会执行它。
