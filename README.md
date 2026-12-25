@@ -2,7 +2,7 @@
 
 [English](./README.en.md)
 
-[![tests](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml)
+[![tests](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml)
 [![No Anthropic](https://img.shields.io/badge/No-Anthropic-C62828)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.md)
 
@@ -21,7 +21,7 @@
 
 ## 安装
 
-1. 去 [Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases) 下载最新的 `dsh-balance-chip-<版本>.tgz`
+1. 去 [Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases) 下载最新的 `dsh-balance-chip-<版本>.tgz`
 2. 执行 `dsh plugin --profile desktop add dsh-balance-chip-<版本>.tgz`
 3. 重启 DSH
 
@@ -69,7 +69,7 @@
 
 ## 安全边界与下载来源
 
-**只从本仓库的 [Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases) 下载安装包。**
+**只从本仓库的 [Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases) 下载安装包。**
 
 本插件会读取本机 `~/.dsh/.credentials.yaml`，用于账号服务不可用时直连
 `api.deepseek.com/user/balance` 的兜底查询。**默认配置下**凭据只发往 `api.deepseek.com`：

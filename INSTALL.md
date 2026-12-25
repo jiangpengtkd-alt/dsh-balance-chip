@@ -135,7 +135,7 @@ dsh plugin --profile desktop add ~/dsh-plugins/dsh-balance-chip
 ### 方式 3：从 GitHub Releases 下载 —— 给别人最省事的一条
 
 每次发版都会把 `dsh-balance-chip-<版本>.tgz` 挂到
-[Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases)。
+[Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases)。
 下载后直接 `add`，装的过程不需要联网、也不需要任何账号：
 
 ```bash
