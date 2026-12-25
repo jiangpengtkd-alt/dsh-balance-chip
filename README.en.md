@@ -1,6 +1,6 @@
 # DSH Balance & Cost Monitor
 
-[![tests](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/jiangpengtkd-alt/dsh-balance-chip/actions/workflows/tests.yml)
+[![tests](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml/badge.svg)](https://github.com/PaulSpaceLab/dsh-balance-chip/actions/workflows/tests.yml)
 [![No Anthropic](https://img.shields.io/badge/No-Anthropic-C62828)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.15.0-informational.svg)](./INSTALL.en.md)
 
@@ -25,7 +25,7 @@ peak or off-peak pricing.
 ## Install
 
 1. Download the latest `dsh-balance-chip-<version>.tgz` from
-   [Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases)
+   [Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases)
 2. Run `dsh plugin --profile desktop add dsh-balance-chip-<version>.tgz`
 3. Restart DSH
 
@@ -96,7 +96,7 @@ stock chips and this plugin side by side for direct comparison.
 ## Security boundary and download source
 
 **Only download installers from this repository's
-[Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases).**
+[Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases).**
 
 The plugin reads the local `~/.dsh/.credentials.yaml` for the fallback balance
 query to `api.deepseek.com/user/balance` when the account service is

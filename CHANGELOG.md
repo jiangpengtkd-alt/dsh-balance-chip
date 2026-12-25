@@ -4,6 +4,7 @@
 
 ## 0.20.0
 
+- 更新中英文安装指南、下载入口和包信息，统一指向 PaulSpaceLab/dsh-balance-chip。
 - 本项目原创部分从本版起采用 PNAL 1.0，安装包随附 LICENSE 和 NOTICE。插件功能不变。
 - 0.19.0 及更早版本的 MIT 授权保持有效。DeepSeek Harness 等第三方材料保留原条款。
 

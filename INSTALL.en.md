@@ -128,7 +128,7 @@ dsh plugin --profile desktop add ~/dsh-plugins/dsh-balance-chip
 ### Option 3: download from GitHub Releases — easiest for sharing
 
 Every release attaches `dsh-balance-chip-<version>.tgz` to
-[Releases](https://github.com/jiangpengtkd-alt/dsh-balance-chip/releases).
+[Releases](https://github.com/PaulSpaceLab/dsh-balance-chip/releases).
 Download it and `add` it directly; installing needs no network and no account:
 
 ```bash

@@ -4,14 +4,14 @@
   "description": "DSH web GUI plugin: shows DeepSeek account balance and per-session/turn cost next to the context meter, priced with DeepSeek peak/off-peak rules (weekday hours, weekends and PRC statutory holidays). Host-side reads only; the balance is read from the local DSH account service (falls back to api.deepseek.com when that is unavailable, sending only the locally configured API key).",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
-  "author": "jiangpengtkd-alt (https://github.com/jiangpengtkd-alt)",
+  "author": "PaulSpaceLab (https://github.com/PaulSpaceLab)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jiangpengtkd-alt/dsh-balance-chip.git"
+    "url": "git+https://github.com/PaulSpaceLab/dsh-balance-chip.git"
   },
-  "homepage": "https://github.com/jiangpengtkd-alt/dsh-balance-chip#readme",
+  "homepage": "https://github.com/PaulSpaceLab/dsh-balance-chip#readme",
   "bugs": {
-    "url": "https://github.com/jiangpengtkd-alt/dsh-balance-chip/issues"
+    "url": "https://github.com/PaulSpaceLab/dsh-balance-chip/issues"
   },
   "main": "lib/index.js",
   "exports": {
